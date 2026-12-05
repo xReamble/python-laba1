@@ -1,0 +1,14 @@
+.venv/
+.env
+!.env.example
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.ipynb_checkpoints/
+2011.csv
+data/raw/
+data/interim/
+data/processed/
+logs/
+*.sqlite*
+*.docx

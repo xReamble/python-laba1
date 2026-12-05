@@ -6,7 +6,9 @@
       "type": "debugpy",
       "request": "launch",
       "module": "src.pipeline",
-      "args": ["--sample"],
+      "args": [
+        "--sample"
+      ],
       "cwd": "${workspaceFolder}",
       "console": "integratedTerminal"
     },
@@ -15,6 +17,31 @@
       "type": "debugpy",
       "request": "launch",
       "module": "src.pipeline",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "ЛР 1: полный набор (Pickle)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "src.pipeline",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "args": [
+        "--output",
+        "data/processed/clean.pkl"
+      ]
+    },
+    {
+      "name": "ЛР 1: отладочный срез (Pickle)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "src.pipeline",
+      "args": [
+        "--sample",
+        "--output",
+        "data/processed/clean_sample.pkl"
+      ],
       "cwd": "${workspaceFolder}",
       "console": "integratedTerminal"
     }

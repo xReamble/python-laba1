@@ -163,6 +163,12 @@ def libraries(parquet):
 
     pf, qf = p_filter(p), q_filter(q)
     pg, qg = p_group(pf), q_group(qf)
+    qf_lazy = qf.lazy()
+
+    def q_group_lazy():
+        return q_group(qf_lazy).collect()
+
+    assert qg.sort(GROUP).equals(q_group_lazy().sort(GROUP))
     expected = p_chain().astype({GROUP: "string"}).sort_values(GROUP).reset_index(drop=True)
     actual = q_chain().to_pandas().astype({GROUP: "string"}).sort_values(GROUP)
     pd.testing.assert_frame_equal(expected, actual.reset_index(drop=True),
@@ -178,6 +184,7 @@ def libraries(parquet):
     }
     rss = memory_reader()
     return {"polars": pl.__version__, "pandas": pd.__version__,
+            "polars_lazy_group": measure(q_group_lazy, rss),
             "operations": {name: {"pandas": measure(pair[0], rss),
                                   "polars": measure(pair[1], rss)}
                            for name, pair in operations.items()}}

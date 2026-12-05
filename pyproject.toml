@@ -1,0 +1,21 @@
+[project]
+name = "brfss-lab"
+version = "0.1.0"
+description = "Python and databases, BRFSS 2011"
+requires-python = "==3.12.14"
+dependencies = [
+  "pandas>=2.2,<3.1", "polars==1.30.0", "pyarrow==20.0.0",
+  "sqlalchemy>=2,<3", "psycopg2-binary>=2.9.10,<3", "python-dotenv>=1,<2",
+  "psutil>=6,<8", "matplotlib>=3.8,<4"
+]
+
+[tool.poetry]
+package-mode = false
+
+[tool.poetry.group.dev.dependencies]
+jupyter = "^1.1"
+ruff = ">=0.11,<1"
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"

@@ -4,6 +4,8 @@
     "ms-python.vscode-pylance",
     "ms-toolsai.jupyter",
     "charliermarsh.ruff",
-    "eamodio.gitlens"
+    "eamodio.gitlens",
+    "qwtel.sqlite-viewer",
+    "ms-ossdata.vscode-pgsql"
   ]
 }

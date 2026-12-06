@@ -50,3 +50,15 @@ python -m src.db --engine postgres --mode both
 В проекте есть локальная история Git. Создайте пустой публичный репозиторий на GitHub, привяжите его через `git remote add origin <URL>` и отправьте историю командой `git push -u origin main`. Ссылка Colab на блокнот из опубликованного GitHub имеет форму `https://colab.research.google.com/github/<владелец>/<репозиторий>/blob/main/notebooks/03_colab.ipynb`. В отчёт также требуется ссылка на сохранённую и открытую для просмотра копию Google Drive.
 
 Учётные данные, исходный CSV, срез, сгенерированные базы, журналы и окружение игнорируются Git.
+
+## Лабораторная работа № 3
+
+После очистки данных в Python 3.12.14 установите зависимости через Poetry и из корня проекта выполните:
+
+```powershell
+poetry install
+poetry run python -m src.features
+poetry run python -m src.models
+```
+
+Первая команда расчёта читает `data/processed/clean.parquet` и записывает `features.parquet` в тот же каталог. Вторая сохраняет `regressor.joblib`, `classifier.joblib` и `importance.json` в `models/`. Запускайте блокноты [04](notebooks/04_stats.ipynb), [05](notebooks/05_series.ipynb), [06](notebooks/06_features.ipynb), [07](notebooks/07_clusters.ipynb) и [08](notebooks/08_models.ipynb) в том же окружении. Колонки и правила отбора описаны в [FEATURES.md](FEATURES.md).

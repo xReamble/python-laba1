@@ -2,11 +2,11 @@
 name = "brfss-lab"
 version = "0.1.0"
 description = "Python and databases, BRFSS 2011"
-requires-python = "==3.12.14"
+requires-python = ">=3.12.14,<3.13"
 dependencies = [
   "pandas>=2.2,<3.1", "polars==1.30.0", "pyarrow==20.0.0",
   "sqlalchemy>=2,<3", "psycopg2-binary>=2.9.10,<3", "python-dotenv>=1,<2",
-  "psutil>=6,<8", "matplotlib>=3.8,<4", "scipy (>=1.15,<2)", "scikit-learn (>=1.6,<2)", "statsmodels (>=0.14,<1)"
+  "psutil>=6,<8", "matplotlib>=3.8,<4", "scipy (>=1.15,<2)", "scikit-learn (>=1.6,<2)", "statsmodels (>=0.14,<1)", "fastapi (>=0.115,<1)", "uvicorn (>=0.34,<1)", "httpx (>=0.28,<1)"
 ]
 
 [tool.poetry]
@@ -15,7 +15,12 @@ package-mode = false
 [tool.poetry.group.dev.dependencies]
 jupyter = "^1.1"
 ruff = ">=0.11,<1"
+pytest = ">=8,<10"
 
 [tool.ruff]
 line-length = 88
 target-version = "py312"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

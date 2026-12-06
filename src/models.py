@@ -92,7 +92,7 @@ def candidates(classification):
     }
 
 
-def run_experiment(vitrine, classification):
+def experiment_split(vitrine, classification):
     target = GROUP if classification else TARGET
     values = vitrine[target]
     valid = values.ne(MISSING) if classification else values.notna()
@@ -101,13 +101,17 @@ def run_experiment(vitrine, classification):
     )
     X = sample.drop(columns=METADATA)
     y = sample[target].astype("string") if classification else sample[target]
-    X_train, X_test, y_train, y_test = train_test_split(
+    return train_test_split(
         X,
         y,
         test_size=TEST_SIZE,
         random_state=SEED,
         stratify=y if classification else None,
     )
+
+
+def run_experiment(vitrine, classification):
+    X_train, X_test, y_train, y_test = experiment_split(vitrine, classification)
     splitter = StratifiedKFold if classification else KFold
     cv = splitter(n_splits=5, shuffle=True, random_state=SEED)
     scoring = "f1_macro" if classification else "neg_mean_absolute_error"

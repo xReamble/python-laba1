@@ -6,9 +6,9 @@ __pycache__/
 .ruff_cache/
 .ipynb_checkpoints/
 2011.csv
-data/raw/
-data/interim/
-data/processed/
+data/
 logs/
 *.sqlite*
 *.docx
+plots/
+models/
